@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Honest Tom Outdoors | The Garden Station</title>
+  <meta name="description" content="Explore the Garden Station, a garden arbor concept in development at Honest Tom Outdoors.">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0b0c0a; color: #e8dfcc; font-family: Georgia, serif; }
+    main { max-width: 1160px; margin: auto; padding: 32px 24px 90px; }
+    nav { display: flex; flex-wrap: wrap; gap: 24px; }
+    nav a, .label {
+      color: #cabb9b;
+      font: 700 11px / 1.5 Arial, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid #e2d1a7; outline-offset: 5px; }
+    header { padding: 48px 0 38px; text-align: center; }
+    h1 {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: min(100%, 320px);
+      aspect-ratio: 3 / 1;
+      margin: 0 auto;
+      padding: 12px 65px 12px 30px;
+      background: url("honest-tom-blank-staff-plaque.png") center / 100% 100% no-repeat;
+      mix-blend-mode: screen;
+      color: #e2d1a7;
+      text-shadow: 1px 2px 2px #000, -1px -1px #6b6048;
+      font-size: clamp(20px, 4vw, 25px);
+      line-height: 1.05;
+      letter-spacing: .04em;
+    }
+    header p, section p, dd { color: #bdb4a0; line-height: 1.6; }
+    section { border-top: 1px solid #615642; padding-top: 40px; }
+    h2 { margin: 0; font-size: clamp(38px, 7vw, 68px); font-weight: 400; }
+    .intro { max-width: 690px; font-size: clamp(18px, 2.5vw, 23px); }
+    .status { border-left: 2px solid #9e895c; padding-left: 16px; margin: 28px 0 36px; }
+    .status p { margin: 4px 0 0; }
+    dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; }
+    dl div { border-top: 1px solid #615642; padding-top: 18px; }
+    dt { font-size: 21px; }
+    dd { margin: 6px 0 0; }
+    @media (max-width: 620px) { dl { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Main">
+      <a href="index.html">← Honest Tom</a>
+      <a href="index.html#staff">Staff</a>
+      <a href="dashboard.html">Archive</a>
+    </nav>
+    <header>
+      <h1>Honest Tom<br>Outdoors</h1>
+      <p>Designed in South Dakota. Inspired by the backyard.</p>
+    </header>
+    <section aria-labelledby="garden-station">
+      <p class="label">Revision 001 · November 28, 2026</p>
+      <h2 id="garden-station">The Garden Station</h2>
+      <p class="intro">A garden arbor concept with a reinforced steel frame, an overhead mesh shelf for potted plants, and side mounting points for bird feeders and other garden accessories.</p>
+      <aside class="status">
+        <strong>Concept in development</strong>
+        <p>Load and wind ratings are unverified. The frame, anchoring, and overhead plant restraints still need to be engineered and tested.</p>
+      </aside>
+      <dl>
+        <div>
+          <dt>Expanded steel mesh top</dt>
+          <dd>A proposed shelf with open mesh to let rainwater drain through.</dd>
+        </div>
+        <div>
+          <dt>Accessory mounts</dt>
+          <dd>Proposed hanging points for bird feeders, baskets, and wind spinners.</dd>
+        </div>
+        <div>
+          <dt>Side trellises</dt>
+          <dd>Space for climbing flowers and vines on both sides of the arbor.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
