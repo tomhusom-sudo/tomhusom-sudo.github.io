@@ -1,0 +1,58 @@
+body { background: #050c19; isolation: isolate; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(#030a1880, #030a1870 65%, #030a18d9),
+    url("prairie-twilight.webp") center / cover;
+  pointer-events: none;
+}
+body::after {
+  content: "";
+  position: fixed;
+  width: clamp(120px, 20vw, 300px);
+  aspect-ratio: 1;
+  top: 90px;
+  right: -3%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 24% 24%, #c5d9e4, #576d85 26%, #14273f 57%, #060d1b 72%);
+  box-shadow: -7px -3px 24px #9ad8ff25, inset -24px -18px 40px #000a;
+  opacity: .7;
+  pointer-events: none;
+}
+main { max-width: 1220px; }
+nav { gap: 8px 28px; }
+nav a { padding: 10px 0; color: #e9d9ba; }
+header { padding: 70px 0 58px; perspective: 900px; }
+h1 { transform: rotateX(var(--pitch, 7deg)) rotateY(var(--yaw, -5deg)); filter: drop-shadow(0 18px 15px #000); transition: transform .4s ease-out; }
+h1 { clip-path: inset(12% 1% round 10px); }
+header p { color: #e2e2df; text-shadow: 0 2px 8px #000; }
+section { border-color: #8eaac33d; padding: 44px clamp(16px, 4vw, 48px); background: #061021d9; border-radius: 18px; box-shadow: 0 26px 70px #0007, inset 0 1px #a4d5ff26; }
+h2 { color: #f5e5c9; text-shadow: 0 4px 20px #000; }
+.intro, figcaption, .details p { color: #c5cfda; }
+figure { perspective: 1600px; }
+figure a {
+  border-radius: 10px;
+  transform: rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  transition: transform .35s ease-out, box-shadow .35s;
+  box-shadow: 0 5px 0 #1d2d40, 0 24px 36px #0009, 0 0 35px #6dbfff17;
+}
+figure img { border-radius: 10px; border-color: #91b5ce70; }
+figure a:hover { box-shadow: 0 5px 0 #2b445e, 0 28px 40px #000a, 0 0 35px #6dbfff33; }
+figcaption { padding: 12px 4px 0; }
+figure + figure { margin-top: 56px; }
+.details div { padding: 22px; border: 1px solid #7293b238; border-radius: 10px; background: linear-gradient(145deg, #1b314766, #060f1b); box-shadow: 0 12px 20px #0003; }
+footer { color: #bbc3ca; }
+dialog { background: #030914f5; }
+@media(max-width:700px) {
+  main { padding: 16px 14px 50px; }
+  header { padding: 44px 0; }
+  section { padding: 28px 14px; }
+  h2 { font-size: clamp(32px, 8vw, 48px); }
+  .details { gap: 14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  h1, figure a { transform: none; transition: none; }
+}
