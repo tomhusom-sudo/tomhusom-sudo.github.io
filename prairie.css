@@ -120,6 +120,20 @@
   .hero nav { column-gap: 3.2vw; }
   .hero a { font-size: clamp(10px, 2.7vw, 12px); letter-spacing: .07em; }
 }
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .hero { perspective: 650px; }
+  .sign { touch-action: pan-y pinch-zoom; }
+  .hero:not(.interacted) .sign { animation: settle 2.2s ease-out; }
+  .hero:not(.interacted) .sign::after { animation: glint 2.2s ease-out; }
+  @keyframes settle {
+    from { transform: translate(-50%, -50%) rotateX(-19deg) rotateY(26deg) scale(.88); }
+    65% { transform: translate(-50%, -50%) rotateX(8deg) rotateY(-10deg); }
+  }
+  @keyframes glint {
+    from { background-position-x: 105%; }
+    65% { background-position-x: 15%; }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero::before, .sign, .sign::after, .name, .archive { transition: none; }
