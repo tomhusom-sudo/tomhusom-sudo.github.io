@@ -1,3 +1,32 @@
+.mayflower { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .mayflower {
+    display: block;
+    position: absolute;
+    top: 73%;
+    left: 0;
+    width: clamp(102px, 13vw, 210px);
+    pointer-events: none;
+    animation: flyby 16s linear .65s infinite backwards;
+  }
+  .mayflower img { display: block; width: 100%; }
+  .mayflower::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: 97%;
+    top: 29%;
+    width: 120%;
+    height: 42%;
+    background: radial-gradient(ellipse 100% 50% at right, white, #86eaff 14%, #258cffa6 42%, transparent 100%);
+    filter: blur(2px);
+  }
+  @keyframes flyby {
+    0% { transform: translate(-110%, 0) rotate(-2deg) scale(.66); }
+    13% { transform: translate(calc(50vw - 50%), -2svh) rotate(-3deg); }
+    26%, 100% { transform: translate(calc(100vw + 150%), -7svh) rotate(-6deg) scale(.8); }
+  }
+}
 .hero {
   position: relative;
   isolation: isolate;
