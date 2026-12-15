@@ -27,6 +27,36 @@
     0% { transform: translate(-120%, 0) rotate(-2deg); }
     14%, 100% { transform: translate(calc(100vw + 200%), -5svh) rotate(-2deg); }
   }
+  .saucer {
+    position: absolute;
+    top: 70%;
+    left: 0;
+    width: clamp(23px, 3svh, 36px);
+    aspect-ratio: 990 / 600;
+    pointer-events: none;
+    animation: return-flight 12s linear 3.1s infinite backwards;
+  }
+  .saucer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("z-bar-flight.webp") 19% 72% / 169% auto no-repeat;
+    clip-path: polygon(0 46%, 2% 41%, 21% 34%, 26% 21%, 36% 9%, 45% 3%, 55% 0, 65% 2%, 75% 8%, 82% 18%, 87% 35%, 96% 42%, 100% 53%, 98% 68%, 86% 85%, 68% 97%, 47% 100%, 32% 95%, 18% 95%, 22% 84%, 12% 74%, 11% 63%, 13% 56%);
+  }
+  .saucer::before {
+    content: "";
+    position: absolute;
+    right: 84%;
+    top: 64%;
+    width: 140%;
+    height: 26%;
+    background: radial-gradient(ellipse at right, #fffbd2, #ffb535 23%, transparent 72%);
+    filter: blur(1px);
+  }
+  @keyframes return-flight {
+    0% { transform: translate(calc(100vw + 120%), 0) scaleX(-1); }
+    13%, 100% { transform: translate(-260%, 5svh) scaleX(-1); }
+  }
 }
 .hero {
   position: relative;
