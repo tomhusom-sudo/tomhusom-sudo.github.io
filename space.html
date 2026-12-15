@@ -25,6 +25,17 @@
     .intro{max-width:760px;color:#bdb4a0;font-size:1.125rem;line-height:1.65;margin:0 0 30px}
     figure{margin:0}figure img{display:block;width:100%;height:auto;border:1px solid #615642;background:#e4ddcc}
     figcaption{color:#bdb4a0;font-size:1rem;line-height:1.5;margin-top:12px}
+    figure + figure { margin-top: 44px; }
+    figure a { display: block; cursor: zoom-in; }
+    figure a:hover img { border-color: #e2d1a7; }
+    html:has(dialog[open]) { overflow: hidden; }
+    dialog { width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; background: #080907; }
+    dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+    .controls { display: flex; justify-content: flex-end; padding: 6px 12px; gap: 8px; }
+    .controls button { background: transparent; color: #f4e5c5; font: 700 16px Arial,sans-serif; padding: 12px; border: 0; cursor: pointer; }
+    .viewer { display: flex; overflow: auto; overscroll-behavior: contain; }
+    .viewer img { margin: auto; width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+    .viewer.zoomed img { width: max(150vw, 1536px); flex: none; height: auto; cursor: zoom-out; }
     .details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:46px}
     .details div{border-top:1px solid #615642;padding-top:18px}
     h3{font-size:1.25rem;font-weight:400;margin:0 0 8px}
@@ -42,7 +53,18 @@
       <span class="eyebrow">Golden Years concept</span>
       <h2 id="ship-title">The Husom Mayflower</h2>
       <p class="intro">A small ship with the spirit of the Mayflower, imagined for fast trips between Earth and a future moon station. This first sketch gives the voyage a shape; the story and the ship will grow from here.</p>
-      <figure><img src="husom-mayflower-garage-blueprint-crew.png?v=2" alt="Pencil-style concept blueprint of the Husom Mayflower moonship with Tom, Tony, and Kelly in the garage" width="1536" height="1024"><figcaption>First concept sketch · Husom Mayflower is the working name</figcaption></figure>
+      <figure>
+        <a href="husom-mayflower-garage-blueprint-crew.png?v=2" aria-label="Enlarge the Mayflower blueprint">
+          <img src="husom-mayflower-garage-blueprint-crew.png?v=2" alt="Pencil-style concept blueprint of the Husom Mayflower moonship with Tom, Tony, and Kelly in the garage" width="1536" height="1024">
+        </a>
+        <figcaption>First concept sketch · Husom Mayflower is the working name</figcaption>
+      </figure>
+      <figure>
+        <a href="mayflower-liftoff.webp" aria-label="Enlarge the Mayflower takeoff scene">
+          <img src="mayflower-liftoff.webp" alt="The Husom Mayflower rises above a gravel driveway beside the garage, kicking up dust against a prairie sunset" width="1536" height="1024" loading="lazy">
+        </a>
+        <figcaption>First liftoff · South Dakota at twilight</figcaption>
+      </figure>
       <div class="details">
         <div><h3>The workshop</h3><p>A garage is where this moonship story begins.</p></div>
         <div><h3>The mission</h3><p>Visit the new moon station and find a little business for Husom Enterprise along the way.</p></div>
@@ -52,5 +74,42 @@
     </section>
   </main>
   <footer>Honest Tom Corporation · All marks accounted for</footer>
+  <dialog aria-label="Enlarged Mayflower image">
+    <div class="controls">
+      <button type="button" id="zoom">Zoom in</button>
+      <button type="button" id="close" autofocus>Close ×</button>
+    </div>
+    <div class="viewer"><img alt=""></div>
+  </dialog>
+  <script>
+    const dialog = document.querySelector('dialog');
+    const viewer = dialog.querySelector('.viewer');
+    const picture = viewer.querySelector('img');
+    const zoom = document.getElementById('zoom');
+
+    function toggleZoom() {
+      const enlarged = viewer.classList.toggle('zoomed');
+      zoom.textContent = enlarged ? 'Fit image' : 'Zoom in';
+      viewer.scrollLeft = (viewer.scrollWidth - viewer.clientWidth) / 2;
+      viewer.scrollTop = (viewer.scrollHeight - viewer.clientHeight) / 2;
+    }
+
+    for (const link of document.querySelectorAll('figure a')) {
+      link.addEventListener('click', event => {
+        if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        picture.src = link.href;
+        picture.alt = link.querySelector('img').alt;
+        dialog.showModal();
+      });
+    }
+    picture.addEventListener('click', toggleZoom);
+    zoom.addEventListener('click', toggleZoom);
+    document.getElementById('close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      viewer.classList.remove('zoomed');
+      zoom.textContent = 'Zoom in';
+    });
+  </script>
 </body>
 </html>
