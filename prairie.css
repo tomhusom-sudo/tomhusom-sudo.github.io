@@ -1,0 +1,97 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(520px, 96svh, 1080px);
+  background: #071326;
+  perspective: 1400px;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -1.5%;
+  z-index: -1;
+  background: linear-gradient(#02071099, transparent 25%, transparent 84%, #090b0c 99%),
+              url("prairie-twilight.webp") 55% bottom / cover no-repeat;
+  transform: translate(var(--sky-x, 0), var(--sky-y, 0));
+  transition: transform .6s ease-out;
+}
+.hero nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 clamp(12px, 4vw, 64px);
+  padding: clamp(18px, 4vh, 44px) 12px 0;
+}
+.hero a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: bold clamp(11px, 1vw, 14px) Arial, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #fff1d8;
+  text-decoration: none;
+  text-shadow: 0 2px 5px #000;
+}
+.hero a:hover, .hero a:focus-visible { color: #ffcd84; text-decoration: underline; text-underline-offset: 6px; }
+.sign {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  margin: 0;
+  width: min(78%, 1050px, 130svh);
+  aspect-ratio: 2122 / 504;
+  border-radius: 3% / 13%;
+  overflow: hidden;
+  background: #20190f;
+  transform: translate(-50%, -50%) rotateX(var(--pitch, 3deg)) rotateY(var(--yaw, -2deg));
+  box-shadow: 0 2px #755534, 0 5px #372719, 0 8px #160f09, 0 26px 38px #0009;
+  transition: transform .32s ease-out;
+}
+.sign img {
+  position: absolute;
+  width: 102.36%;
+  height: auto;
+  top: -20.45%;
+  left: -1.18%;
+}
+.sign::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 32%, #ffeac526 49%, transparent 65%) 50% / 225% 100%;
+  background-position-x: var(--shine, 80%);
+  transition: background-position .4s ease-out;
+}
+.explore {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.explore::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#staff { border: 0; padding-top: 16px; }
+.name, .archive { transition: transform .2s, filter .2s; }
+@media (max-width: 650px) {
+  .hero { height: clamp(450px, 80svh, 700px); }
+  .hero::before { background-position: 81% bottom; }
+  .sign { width: 93%; }
+  .hero nav { column-gap: 3.2vw; }
+  .hero a { font-size: clamp(10px, 2.7vw, 12px); letter-spacing: .07em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero::before, .sign, .sign::after, .name, .archive { transition: none; }
+  .sign { transform: translate(-50%, -50%); }
+}
