@@ -3,7 +3,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -2;
+  z-index: 0;
   background: linear-gradient(#030a1880, #030a1870 65%, #030a18d9),
     url("prairie-twilight.webp") center / cover;
   pointer-events: none;
@@ -15,14 +15,15 @@ body::after {
   aspect-ratio: 1;
   top: 90px;
   right: -3%;
-  z-index: -1;
+  z-index: 0;
   border-radius: 50%;
   background: radial-gradient(circle at 24% 24%, #c5d9e4, #576d85 26%, #14273f 57%, #060d1b 72%);
   box-shadow: -7px -3px 24px #9ad8ff25, inset -24px -18px 40px #000a;
   opacity: .7;
   pointer-events: none;
 }
-main { max-width: 1220px; }
+main { max-width: 1220px; position: relative; z-index: 1; }
+footer { position: relative; z-index: 1; }
 nav { gap: 8px 28px; }
 nav a { padding: 10px 0; color: #e9d9ba; }
 header { padding: 70px 0 58px; perspective: 900px; }
