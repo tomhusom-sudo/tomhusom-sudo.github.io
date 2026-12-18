@@ -1,36 +1,36 @@
 {
   "prices": {
-    "AA": 35.3,
-    "MSFT": 439.2,
-    "AMZN": 259.43,
-    "BTC": 44744.5,
-    "NVDA": 137.77,
-    "VOO": 660.95,
-    "VONG": 114.63,
-    "EXE": 81.32,
-    "ETH": 1435.03,
-    "ARKK": 74.97
+    "AA": 36.12,
+    "MSFT": 452.15,
+    "AMZN": 264.38,
+    "BTC": 45723.46,
+    "NVDA": 141.22,
+    "VOO": 670.7,
+    "VONG": 116.39,
+    "EXE": 83.0,
+    "ETH": 1515.96,
+    "ARKK": 76.7
   },
   "indices": {
     "S&P 500": {
-      "value": 7196.6,
-      "change": 226.7,
-      "pct": 3.25
+      "value": 7301.33,
+      "change": 103.29,
+      "pct": 1.43
     },
     "DOW": {
-      "value": 48973.79,
-      "change": 1074.67,
-      "pct": 2.24
+      "value": 49574.63,
+      "change": 592.61,
+      "pct": 1.21
     },
     "NASDAQ": {
-      "value": 24420.18,
-      "change": 990.9,
-      "pct": 4.23
+      "value": 24888.18,
+      "change": 464.77,
+      "pct": 1.9
     }
   },
-  "updated": "December 17, 2026",
+  "updated": "December 18, 2026",
   "oil": {
-    "price": 80.39,
-    "pct": 0.59
+    "price": 81.05,
+    "pct": 0.6
   }
 }
